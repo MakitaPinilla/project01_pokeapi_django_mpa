@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Pokédex - Inicio{% endblock %}
+{% block description %}Bienvenido a PokeApiDjango, aprende y busca Pokémon fácilmente{% endblock %}
+{% block content %}
+    <!-- Card 1: Bienvenida -->
+    <div class="welcome-card">
+        <h2 class="highlight">Bienvenido a PokeApiDjango</h2>
+        <p>Aprende sobre Pokémon de manera rápida y sencilla.</p>
+    </div>
+    <!-- Card 2: Miniguía -->
+    <div class="welcome-card">
+        <h3 class="highlight">Mini Guía de Búsqueda</h3>
+        <p>
+            Introduce un número del 1 al 1020 para buscar tu Pokémon en la PokéAPI.
+            <br>
+            Rangos aproximados por región:
+            <ul style="list-style-type: disc; padding-left: 20px; text-align: left;">
+                <li>
+                    <strong>Kanto:</strong> 1 - 151
+                </li>
+                <li>
+                    <strong>Johto:</strong> 152 - 251
+                </li>
+                <li>
+                    <strong>Hoenn:</strong> 252 - 386
+                </li>
+                <li>
+                    <strong>Sinnoh:</strong> 387 - 493
+                </li>
+                <li>
+                    <strong>Unova:</strong> 494 - 649
+                </li>
+                <li>
+                    <strong>Kalos:</strong> 650 - 721
+                </li>
+                <li>
+                    <strong>Alola:</strong> 722 - 809
+                </li>
+                <li>
+                    <strong>Galar:</strong> 810 - 898
+                </li>
+                <li>
+                    <strong>Paldea:</strong> 899 - 1020
+                </li>
+            </ul>
+            Excepciones de nombres especiales (en inglés o con guión):
+            <ul style="list-style-type: disc; padding-left: 20px; text-align: left;">
+                <li>
+                    <strong>Mimikyu-disguised (Mimikyu-disfrazado)</strong>
+                </li>
+            </ul>
+        </p>
+        <form class="d-flex justify-content-center flex-wrap mt-3" method="GET">
+            <input class="form-control me-2 mb-2"
+                   type="number"
+                   name="pokemon"
+                   placeholder="Ej: 25"
+                   min="1"
+                   max="1020"
+                   required
+                   style="max-width: 150px">
+            <button class="btn btn-warning mb-2" type="submit">Buscar</button>
+        </form>
+    </div>
+    <!-- Card 3: Pokémon -->
+    {% if error %}
+        <div class="pokemon-card">
+            <p class="text-danger">{{ error }}</p>
+        </div>
+    {% endif %}
+    {% if pokemon %}
+        <div class="pokemon-card">
+            <img src="{{ pokemon.sprites.front_default }}"
+                 class="mx-auto d-block mb-3"
+                 alt="{{ pokemon.name }}"
+                 style="width: 120px">
+            <h4>{{ pokemon.name|title }}</h4>
+            <p>
+                <strong>Altura:</strong> {{ pokemon.height }} dm
+            </p>
+            <p>
+                <strong>Peso:</strong> {{ pokemon.weight }} hg
+            </p>
+            <p>
+                <strong>Base XP:</strong> {{ pokemon.base_experience }}
+            </p>
+            <p>
+                <strong>Tipo:</strong>
+                {% for t in pokemon.types %}
+                    {{ t.type.name|title }}
+                    {% if not forloop.last %},{% endif %}
+                {% endfor %}
+            </p>
+        </div>
+    {% endif %}
+{% endblock %}

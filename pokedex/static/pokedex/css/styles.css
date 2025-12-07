@@ -1,0 +1,187 @@
+/* --------------------------------- */
+/* General: fuente y tamaño de página */
+/* --------------------------------- */
+body, html {
+    height: 100%;
+    margin: 0;
+    font-family: "Bitcount Prop Single", system-ui; /* fuente retro */
+    background-color: #000; /* negro general por si la imagen no carga */
+}
+
+/* --------------------------------- */
+/* Fondo general para todas las páginas */
+/* --------------------------------- */
+body .bg-wrapper {
+    background-image: 
+        linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), /* overlay semitransparente */
+        url("../img/fondo_pokedex.jpg");                  /* imagen retro */
+    background-repeat: repeat;       /* repetir la imagen para llenar todo */
+    background-size: auto;           /* mantiene proporción de la imagen */
+    background-position: center top; /* centra horizontal y arriba vertical */
+    background-color: #000;          /* fondo negro para áreas vacías */
+    min-height: 100vh;               /* ocupa toda la pantalla */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --------------------------------- */
+/* Contenedor central (index e inner pages) */
+/* --------------------------------- */
+body .main-container {
+    margin: 20px auto;
+    background-color: rgba(255, 255, 255, 0.85); /* más translúcido para ver fondo */
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+    padding: 50px 30px;
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    animation: fadeIn 0.8s ease;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+body .main-container:hover {
+    transform: translateY(-5px);
+}
+
+/* --------------------------------- */
+/* Animación fade-in suave */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --------------------------------- */
+/* Card de bienvenida */
+.welcome-card {
+    background: linear-gradient(145deg, rgba(255,237,179,0.9), rgba(255,248,225,0.9)); /* más translúcido y tonos cálidos */
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    padding: 35px 25px;
+    max-width: 480px;
+    width: 90%;
+    margin: 20px auto;
+    animation: fadeIn 0.8s ease;
+    border: 2px solid #ffcb05;
+}
+
+.welcome-card .highlight {
+    color: #ffcb05;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+.welcome-card p {
+    font-size: 1rem;
+    color: #333;
+    margin-bottom: 0;
+}
+
+/* --------------------------------- */
+/* Card de Miniguía */
+.guide-card {
+    background: linear-gradient(145deg, rgba(173,216,230,0.9), rgba(224,255,255,0.9)); /* azul claro translúcido */
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    padding: 30px 20px;
+    max-width: 480px;
+    width: 90%;
+    margin: 20px auto;
+    border: 2px solid #1e90ff; /* borde azul para diferenciar de bienvenida */
+}
+
+/* --------------------------------- */
+/* Tarjetas de Pokémon */
+.pokemon-card {
+    background: linear-gradient(145deg, rgba(254,254,254,0.9), rgba(255,251,240,0.9));
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    margin: 20px auto;
+    border: 1px solid #ffcb05;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    max-width: 480px;
+    width: 90%;
+}
+
+.pokemon-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+/* --------------------------------- */
+/* Botones */
+button {
+    background-color: #ffcb05;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: #e6b800;
+    transform: scale(1.05);
+}
+
+/* --------------------------------- */
+/* Footer */
+footer {
+    background-color: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 10px 0;
+    margin-top: 30px;
+}
+
+/* --------------------------------- */
+/* Responsive: Ajustes para móviles */
+@media (max-width: 768px) {
+    body .bg-wrapper {
+        background-size: cover;
+        background-position: center center;
+    }
+
+    body .main-container {
+        max-width: 90%;
+        padding: 25px 15px;
+    }
+
+    .welcome-card,
+    .guide-card,
+    .pokemon-card {
+        max-width: 90%;
+        padding: 20px 15px;
+        margin: 15px auto;
+    }
+
+    .welcome-card p,
+    .welcome-card ul,
+    .guide-card p,
+    .guide-card ul,
+    .pokemon-card p {
+        font-size: 0.9rem;
+    }
+
+    .welcome-card input,
+    .guide-card input {
+        max-width: 120px;
+    }
+
+    .welcome-card button,
+    .guide-card button,
+    button {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+}
+
+
+
+
+
+
