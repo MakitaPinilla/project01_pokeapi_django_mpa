@@ -3,22 +3,24 @@ Django settings for pokeapi_project project.
 """
 
 from pathlib import Path
-import os  # NECESARIO PARA STATIC_ROOT EN RENDER
+import os  # Necesario para STATIC_ROOT y otros paths
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# ⚠️ IMPORTANTE: EN PRODUCCIÓN DEBE SER FALSE
+# ⚠️ EN PRODUCCIÓN: False
 DEBUG = False
 
-SECRET_KEY = os.environ.get("SECRET_KEY")
+# SECRET_KEY seguro desde variable de entorno
+SECRET_KEY = os.environ.get("SECRET_KEY", "django-insecure-default-key")
 
-# 👉 NECESARIO PARA RENDER
+# Hosts permitidos
 ALLOWED_HOSTS = [
     "localhost",
     "127.0.0.1",
     ".onrender.com",
 ]
 
+# Aplicaciones
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -26,14 +28,14 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'pokedex',  # APP PRINCIPAL DEL PROYECTO
+    'pokedex',  # App principal
 ]
 
+# Middleware
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-    # Render necesita esto para archivos estáticos:
+    # WhiteNoise para servir archivos estáticos en producción
     'whitenoise.middleware.WhiteNoiseMiddleware',
-
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -61,7 +63,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'pokeapi_project.wsgi.application'
 
-# Base de datos (SQLite está bien para Render Free)
+# Base de datos (SQLite para Render Free)
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
@@ -84,25 +86,20 @@ USE_I18N = True
 USE_TZ = True
 
 # ------------------------------
-# 🟨 ARCHIVOS ESTÁTICOS (IMPORTANTE PARA RENDER)
+# 🟨 ARCHIVOS ESTÁTICOS
 # ------------------------------
-
 STATIC_URL = '/static/'
 
-# Render necesita esto para recopilar los archivos estáticos:
+# Carpeta donde se recopilan los archivos estáticos en producción
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
-# Carpetas donde buscas tus archivos estáticos locales
+# Carpetas locales para archivos estáticos
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'static'),
 ]
 
-# WhiteNoise para servir estáticos en producción
-STORAGES = {
-    "staticfiles": {
-        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
-    },
-}
+# WhiteNoise: sirve archivos estáticos y cachea
+STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
 # Archivos por defecto
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
